@@ -40,10 +40,12 @@ def test_end_to_end_repair(env, http):
     out = run_see_to_fix(Context(env, http))
     assert out.status == "repaired", out.log
     assert (out.fault.rack, out.fault.u_slot) == (2, 18)
-    assert env.led_color(2, 18) == "green"                                 # camera-visible
+    assert abs(env.extension("spare")) < 0.004                             # spare seated in the bay
+    assert env.led_color(module="spare") == "green"
+    car = env.d.body("carriage").xpos                                      # faulty one is stowed on tray A
+    assert env.led_color(2, 18) == "red" and abs(env.module_pos("sled")[1] - (car[1] - 0.23)) < 0.02
     assert http.get("/racks/2/slots/18/status").json()["status"] == "healthy"
     assert http.get("/tickets").json() == []                               # ticket closed
-    assert env.sled_extension < 1e-3                                       # re-latched
 
 
 def test_low_confidence_pauses_for_operator_who_denies(env, http):

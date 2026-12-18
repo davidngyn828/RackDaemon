@@ -18,12 +18,15 @@ class Gains:
     kp: float
     kd: float
     fmax: float
+    ki: float = 0.0        # optional integral gain (N/(m*s)); removes static payload sag
+    imax: float = 100.0    # integral clamp (N)
 
 
 DEFAULT_GAINS: dict[str, Gains] = {
     "base_x": Gains(5000, 500, 400),
     "base_y": Gains(5000, 500, 400),
-    "mast_z": Gains(3000, 300, 400),
+    "mast_z": Gains(20000, 1500, 400, ki=60000),   # stiff + integral: carries the spare + trays
+    "arm_y": Gains(3000, 300, 200),
     "arm_x": Gains(1000, 80, 70),      # 70 N hard cap on arm push/pull
     "finger_l": Gains(200, 5, 40),
     "finger_r": Gains(200, 5, 40),
@@ -42,6 +45,7 @@ class ImpedanceController:
         self.target = {j: float(data.qpos[self._qadr[j]]) for j in self.joints}
         self.force_cmd: dict[str, float] = {}   # joint -> constant force (N), overrides PD
         self.last_force = {j: 0.0 for j in self.joints}
+        self._int = {j: 0.0 for j in self.joints}
 
     def q(self, j: str) -> float:
         return float(self.d.qpos[self._qadr[j]])
@@ -60,7 +64,11 @@ class ImpedanceController:
             if j in self.force_cmd:
                 f = self.force_cmd[j]
             else:
-                f = g.kp * (self.target[j] - self.q(j)) - g.kd * self.qd(j)
+                err = self.target[j] - self.q(j)
+                if g.ki:
+                    self._int[j] = float(np.clip(self._int[j] + g.ki * err * self.m.opt.timestep,
+                                                 -g.imax, g.imax))
+                f = g.kp * err - g.kd * self.qd(j) + self._int[j]
             f = float(np.clip(f, -g.fmax, g.fmax))
             self.last_force[j] = f
             self.d.ctrl[self._act[j]] = f

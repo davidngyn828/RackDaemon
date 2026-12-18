@@ -14,7 +14,7 @@ from py_trees.common import Status
 
 from control.base_nav import aim_camera
 from control.extract_sled import ForceLimitExceeded
-from control.replace_module import replace_module
+from control.replace_module import SwapError, replace_module
 from perception.anomaly_detector import ClassicalDetector
 from perception.types import FaultReport
 from sim import layout
@@ -167,9 +167,12 @@ class Actuate(Node):
             res = replace_module(c.env, f.rack, f.u_slot)
         except ForceLimitExceeded as e:
             return self.fail(f"force limit: {e}")
+        except SwapError as e:
+            return self.fail(f"swap failed: {e}")
         c.http.post(f"/racks/{f.rack}/slots/{f.u_slot}/replaced")
-        c.note(self.name, f"module replaced (latch released at {res.extract.latch_release_force:.0f} N, "
-                          f"insert peak {res.insert_peak_force:.0f} N)")
+        c.note(self.name, f"module swapped: faulty sled stowed on tray A (latch released at "
+                          f"{res.extract.latch_release_force:.0f} N); spare seated (insert peak "
+                          f"{res.insert_peak_force:.0f} N, {res.installed_extension*1000:.1f} mm from seat)")
         return Status.SUCCESS
 
 

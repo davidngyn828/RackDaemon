@@ -28,6 +28,7 @@ class FaultRequest(BaseModel):
     rack: int
     u_slot: int
     fault: FaultType = FaultType.AMBER_LED_MODULE_FAILURE
+    led: Led | None = None  # optional override of the fault's default LED color
 
 
 class LedUpdate(BaseModel):
@@ -115,7 +116,7 @@ def replaced(rack: int, u: int):
 
 @app.post("/faults", response_model=Ticket, status_code=201)
 def inject_fault(req: FaultRequest):
-    return state.inject_fault(req.rack, req.u_slot, req.fault)
+    return state.inject_fault(req.rack, req.u_slot, req.fault, req.led)
 
 
 @app.get("/tickets", response_model=list[Ticket])

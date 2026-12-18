@@ -98,7 +98,7 @@ class DcimState:
         return self.racks[rack][u - 1]
 
     # -- faults & tickets ---------------------------------------------------
-    def inject_fault(self, rack: int, u: int, fault: FaultType) -> Ticket:
+    def inject_fault(self, rack: int, u: int, fault: FaultType, led: Led | None = None) -> Ticket:
         with self._lock:
             s = self.slot(rack, u)
             s.health = Health.FAULTED
@@ -110,6 +110,8 @@ class DcimState:
                 s.led, s.power, s.temp_c = Led.OFF, Power.OFF, AMBIENT_C
             else:
                 s.led, s.temp_c = Led.AMBER, 40.0
+            if led is not None:
+                s.led = led
             t = Ticket(id=next(self._ids), rack=rack, u_slot=u, fault=fault)
             self.tickets[t.id] = t
             return t

@@ -1,0 +1,90 @@
+"""Skill: align to a sled handle, grasp it, and pull the sled out, force-limited."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+class ForceLimitExceeded(RuntimeError):
+    """The pull hit the force cap without the sled moving; the robot backed off."""
+
+
+@dataclass
+class ExtractResult:
+    final_extension: float
+    peak_pull_force: float
+    latch_release_force: float  # peak pull force while the detent yields (first 5 cm)
+
+
+def _move(env, joint: str, value: float, tol: float = 0.002, timeout: float = 10.0):
+    env.ctrl.target[joint] = value
+    ok = env.run_until(lambda: abs(env.ctrl.q(joint) - value) < tol
+                       and abs(env.ctrl.qd(joint)) < 0.005, timeout)
+    if not ok:
+        raise TimeoutError(f"{joint} did not reach {value:.3f}")
+
+
+def extract_sled(env, extension_goal: float = 0.35, pull_speed: float = 0.04,
+                 grip_force: float = 30.0, force_cap: float | None = None) -> ExtractResult:
+    c = env.ctrl
+    if force_cap is not None:
+        c.gains["arm_x"].fmax = force_cap
+    cap = c.gains["arm_x"].fmax
+
+    handle = env.locate_handle()
+
+    # 1. Align: mast to handle height, base y to handle y, gripper open, arm retracted.
+    _move(env, "finger_l", 0.0)
+    _move(env, "finger_r", 0.0)
+    _move(env, "arm_x", 0.0)
+    hand = env.hand_pos()
+    _move(env, "mast_z", c.q("mast_z") + (handle[2] - hand[2]))
+    _move(env, "base_y", c.q("base_y") + (handle[1] - env.hand_pos()[1]))
+
+    # 2. Reach: slide open fingers over the handle (fingers span hand .. hand+0.06).
+    reach = c.q("arm_x") + (handle[0] - 0.02 - env.hand_pos()[0])
+    _move(env, "arm_x", reach)
+
+    # 3. Grasp with a constant squeeze (force mode).
+    # Ramp the squeeze so the fingers close gently (no tunnelling through the handle).
+    ramp_steps = 150
+    for i in range(1, ramp_steps + 1):
+        c.force_cmd["finger_l"] = c.force_cmd["finger_r"] = grip_force * i / ramp_steps
+        env.step()
+    env.step(150)
+
+    # 4. Pull: ramp the arm target back; force is clipped at `cap` by the controller.
+    kp = c.gains["arm_x"].kp
+    lead_cap = 1.5 * cap / kp
+    x_start = env.sled_extension
+    peak = latch_release = 0.0
+    saturated_steps = 0
+    ext_at_sat = x_start
+    dt = env.m.opt.timestep
+    while env.sled_extension < extension_goal:
+        c.target["arm_x"] = max(c.target["arm_x"] - pull_speed * dt, c.q("arm_x") - lead_cap)
+        env.step()
+        f = abs(c.last_force["arm_x"])
+        peak = max(peak, f)
+        if env.sled_extension - x_start < 0.05:
+            latch_release = peak
+        saturated_steps = saturated_steps + 1 if f >= 0.98 * cap else 0
+        if saturated_steps == 1:
+            ext_at_sat = env.sled_extension
+        if saturated_steps * dt > 0.5:
+            if env.sled_extension - ext_at_sat >= 0.0005:
+                saturated_steps = 0   # still progressing: not a stall
+                continue
+            # Latch won't yield below the cap: release and hold position.
+            c.force_cmd.clear()
+            c.hold_here()
+            c.target["finger_l"] = c.target["finger_r"] = 0.0   # open the gripper
+            env.step(250)
+            raise ForceLimitExceeded(f"pull saturated at {cap:.0f} N; sled still latched")
+        if env.d.time > 60:
+            raise TimeoutError("pull took too long")
+    # Hold the sled at the goal, release.
+    c.target["arm_x"] = c.q("arm_x")
+    env.step(200)
+    c.force_cmd.clear()
+    env.step(100)
+    return ExtractResult(env.sled_extension, peak, latch_release)

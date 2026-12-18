@@ -22,8 +22,12 @@ pytest
 ```
 On macOS, MuJoCo's interactive viewer needs `mjpython` instead of `python`.
 
-## Milestone 1 status
-1. Scaffold + deps — done
-2. `dcim_mock` — done
-3. `sim/scenes/aisle.xml` (rack, sliding sled + LED, mobile arm) — next
-4. Test script: inject fault, LED red in MuJoCo, robot extracts sled — next
+## Milestone 1 status — complete
+1. Scaffold + deps; 2. `dcim_mock`; 3. `sim/scenes/aisle.xml`; 4. `python -m sim.run_milestone1`
+(fault -> red LED -> drain gate -> force-limited sled extraction). Tests: `pytest`.
+
+## Sim notes
+- Sled latch is a spring detent (yields ~30 N), not a release lever yet. Arm force cap: 70 N (`control/impedance_arm.py`).
+- Scene uses an elliptic friction cone (creep-free grip). Do NOT enable `noslip_iterations`: it makes the detent pin stick.
+- Handle pose currently comes from sim ground truth (`AisleEnv.locate_handle`); `perception/` replaces it later.
+- Viewer path (`--viewer`, needs `mjpython`) is untested.

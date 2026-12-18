@@ -24,7 +24,8 @@ def _move(env, joint: str, value: float, tol: float = 0.002, timeout: float = 10
 
 
 def extract_sled(env, extension_goal: float = 0.35, pull_speed: float = 0.04,
-                 grip_force: float = 30.0, force_cap: float | None = None) -> ExtractResult:
+                 grip_force: float = 30.0, force_cap: float | None = None,
+                 release: bool = True) -> ExtractResult:
     c = env.ctrl
     if force_cap is not None:
         c.gains["arm_x"].fmax = force_cap
@@ -82,9 +83,10 @@ def extract_sled(env, extension_goal: float = 0.35, pull_speed: float = 0.04,
             raise ForceLimitExceeded(f"pull saturated at {cap:.0f} N; sled still latched")
         if env.d.time > 60:
             raise TimeoutError("pull took too long")
-    # Hold the sled at the goal, release.
+    # Hold the sled at the goal; release the grip unless the caller continues (e.g. to re-insert).
     c.target["arm_x"] = c.q("arm_x")
     env.step(200)
-    c.force_cmd.clear()
-    env.step(100)
+    if release:
+        c.force_cmd.clear()
+        env.step(100)
     return ExtractResult(env.sled_extension, peak, latch_release)

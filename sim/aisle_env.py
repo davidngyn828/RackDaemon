@@ -7,6 +7,8 @@ import mujoco
 import numpy as np
 
 from control.impedance_arm import ImpedanceController
+from perception.types import Frame
+from sim import layout
 
 SCENE = Path(__file__).parent / "scenes" / "aisle.xml"
 
@@ -23,8 +25,23 @@ class AisleEnv:
         self.m = mujoco.MjModel.from_xml_path(str(scene))
         self.d = mujoco.MjData(self.m)
         self.ctrl = ImpedanceController(self.m, self.d)
-        self._led_site = self.m.site("sled_led").id
-        self.t0_wall = None
+        self._led_geom = {}
+        self._geom_slot = np.full(self.m.ngeom, -1, dtype=int)   # geom -> index into self.slots
+        self.slots = layout.all_slots()
+        slot_idx = {s: i for i, s in enumerate(self.slots)}
+        sled_body = self.m.body("sled").id
+        for r, u in self.slots:
+            self._led_geom[(r, u)] = self.m.geom(f"r{r}_u{u}_led").id
+            for kind in ("face", "led"):
+                try:
+                    self._geom_slot[self.m.geom(f"r{r}_u{u}_{kind}").id] = slot_idx[(r, u)]
+                except KeyError:
+                    pass  # sled slot has no faceplate
+        for g in range(self.m.ngeom):
+            if self.m.geom_bodyid[g] == sled_body:
+                self._geom_slot[g] = slot_idx[layout.SLED_SLOT]
+        self._renderer = None
+        self._rng = np.random.default_rng(0)
         self.viewer = None
         self.reset()
 
@@ -35,7 +52,9 @@ class AisleEnv:
         self.d.qpos[self.m.joint("mast_z").qposadr[0]] = mast_z
         mujoco.mj_forward(self.m, self.d)
         self.ctrl = ImpedanceController(self.m, self.d)
-        self.set_led("green")
+        for slot in self.slots:
+            self.set_led("green", *slot)
+        self.slot_temp = {slot: layout.AMBIENT_C for slot in self.slots}
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
@@ -53,13 +72,53 @@ class AisleEnv:
                 return True
         return False
 
-    # -- LED ----------------------------------------------------------------
-    def set_led(self, color: str) -> None:
-        self.m.site_rgba[self._led_site] = LED_RGBA[color]
+    # -- LED / thermal state of the world ----------------------------------
+    def set_led(self, color: str, rack: int = 2, u: int = 18) -> None:
+        self.m.geom_rgba[self._led_geom[(rack, u)]] = LED_RGBA[color]
 
-    def led_color(self) -> str:
-        rgba = self.m.site_rgba[self._led_site]
+    def led_color(self, rack: int = 2, u: int = 18) -> str:
+        rgba = self.m.geom_rgba[self._led_geom[(rack, u)]]
         return min(LED_RGBA, key=lambda k: float(np.sum((np.array(LED_RGBA[k]) - rgba) ** 2)))
+
+    def set_slot_temp(self, rack: int, u: int, temp_c: float) -> None:
+        self.slot_temp[(rack, u)] = temp_c
+
+    def swap_module(self, rack: int, u: int) -> None:
+        """ABSTRACTION: the bench-side hot-swap of the faulty module is not simulated.
+        Called while the sled is fully extracted; the replacement module presents a
+        green LED and ambient temperature. Nothing is moved (no teleporting)."""
+        self.set_led("green", rack, u)
+        self.set_slot_temp(rack, u, layout.AMBIENT_C)
+
+    # -- sensors ------------------------------------------------------------
+    def camera_frame(self, width: int = 640, height: int = 480, noise_c: float = 0.3) -> Frame:
+        """RGB + radiometric thermal image from the mast camera.
+
+        Thermal is synthesised: a segmentation render identifies which slot each pixel
+        belongs to; its temperature is looked up and sensor noise added."""
+        if self._renderer is None or (self._renderer.width, self._renderer.height) != (width, height):
+            self._renderer = mujoco.Renderer(self.m, height, width)
+        r = self._renderer
+        r.disable_segmentation_rendering()
+        r.update_scene(self.d, camera="mast_cam")
+        rgb = r.render().copy()
+        r.enable_segmentation_rendering()
+        r.update_scene(self.d, camera="mast_cam")
+        seg = r.render()
+        r.disable_segmentation_rendering()
+        geom_id = np.where(seg[..., 1] == mujoco.mjtObj.mjOBJ_GEOM, seg[..., 0], -1)
+        slot_t = np.array([self.slot_temp[s] for s in self.slots] + [layout.AMBIENT_C])
+        thermal = slot_t[np.where(geom_id >= 0, self._geom_slot[np.clip(geom_id, 0, None)], -1)]
+        thermal = thermal + self._rng.normal(0, noise_c, thermal.shape)
+        cam = self.d.cam("mast_cam")
+        return Frame(rgb=rgb, thermal=thermal.astype(np.float32), cam_pos=cam.xpos.copy(),
+                     cam_mat=cam.xmat.reshape(3, 3).copy(),
+                     fovy_deg=float(self.m.cam_fovy[self.m.camera("mast_cam").id]))
+
+    def close(self) -> None:
+        if self._renderer is not None:
+            self._renderer.close()
+            self._renderer = None
 
     # -- readouts (ground truth; perception will replace these later) -------
     @property

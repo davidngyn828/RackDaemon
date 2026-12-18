@@ -10,7 +10,8 @@ dependencies = [
     "uvicorn[standard]>=0.29",
     "pydantic>=2.6",
     "httpx>=0.27",          # sim/robot -> DCIM client, FastAPI TestClient
-    "py_trees>=2.2",        # behavior tree orchestration (Milestone 2+)
+    "py_trees>=2.2",        # behavior tree orchestration
+    "scipy>=1.11",          # connected components for perception
 ]
 
 [project.optional-dependencies]

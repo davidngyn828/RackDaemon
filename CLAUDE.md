@@ -11,8 +11,10 @@ Autonomous robotic software stack (simulation-first): a dual-arm wheeled mobile 
 
 ## Layout
 - `dcim_mock/` FastAPI mock DCIM (`uvicorn dcim_mock.main:app`)
-- `sim/` MuJoCo scenes, robot, fault injector
-- `perception/`, `planner/`, `control/` — see spec
+- `sim/` MuJoCo env (`aisle_env.py`), digital-twin `layout.py`, `fault_injector.py`; scene is generated: edit `sim/scenes/build_aisle.py`, run `python -m sim.scenes.build_aisle`
+- `perception/` classical CV (`ClassicalDetector`, swappable via `AnomalyDetector` protocol), `SlotLocator` pixel->(rack,U)
+- `planner/` `see_to_fix_bt.py` (py_trees), `safety_gate.py` (0.85 confidence + async HITL `Approver`)
+- `control/` impedance controller, nav, `extract_sled`, `replace_module`
 
 ## Dev
 ```
@@ -26,8 +28,15 @@ On macOS, MuJoCo's interactive viewer needs `mjpython` instead of `python`.
 1. Scaffold + deps; 2. `dcim_mock`; 3. `sim/scenes/aisle.xml`; 4. `python -m sim.run_milestone1`
 (fault -> red LED -> drain gate -> force-limited sled extraction). Tests: `pytest`.
 
+## Milestone 2 status — complete
+`python -m sim.run_milestone2`: patrol 4 racks x 4 mast heights -> detect (RGB+thermal) -> close look -> diagnose vs DCIM
+-> plan -> safety gate (HITL if conf <= 0.85 or uncorroborated by a DCIM ticket) -> drain check -> replace module -> verify (camera + DCIM).
+Tree order: Patrol, Diagnose, Plan, SafetyGate, ConfirmNodeDrained, Actuate, Verify. Plan refuses any slot but rack 2 U18 (only sled in the scene).
+
 ## Sim notes
-- Sled latch is a spring detent (yields ~30 N), not a release lever yet. Arm force cap: 70 N (`control/impedance_arm.py`).
+- Sled latch is a spring detent (yields ~30 N), not a release lever. Arm force cap: 70 N (`control/impedance_arm.py`).
 - Scene uses an elliptic friction cone (creep-free grip). Do NOT enable `noslip_iterations`: it makes the detent pin stick.
-- Handle pose currently comes from sim ground truth (`AisleEnv.locate_handle`); `perception/` replaces it later.
+- ABSTRACTION: the bench-side module swap is `AisleEnv.swap_module` (LED -> green, temp -> ambient while the sled is fully out). Extract and re-insert are physical.
+- Thermal image is synthesised from per-slot temps via a segmentation render. Camera pose comes from sim state (odometry stand-in).
+- Handle pose for grasping still comes from sim ground truth (`AisleEnv.locate_handle`).
 - Viewer path (`--viewer`, needs `mjpython`) is untested.

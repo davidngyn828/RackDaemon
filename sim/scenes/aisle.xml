@@ -8,12 +8,13 @@
        the detent pin stick to the sled. -->
   <compiler angle="degree"/>
   <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic"/>
-  <visual><global offwidth="1280" offheight="720"/></visual>
+  <visual><global offwidth="1280" offheight="720"/><headlight ambient="0.5 0.5 0.5" diffuse="0.6 0.6 0.6" specular="0 0 0"/></visual>
 
   <default>
     <geom contype="0" conaffinity="0"/>
     <default class="rackframe"><geom type="box" contype="16" conaffinity="1" rgba="0.12 0.12 0.14 1"/></default>
     <default class="face"><geom type="box"/></default>
+    <default class="led"><geom type="box" rgba="0 1 0 1"/></default>
     <default class="robot"><geom contype="1" conaffinity="2" rgba="0.85 0.85 0.9 1"/></default>
     <default class="finger"><geom type="box" contype="1" conaffinity="2" friction="1.5 0.01 0.001" rgba="0.2 0.2 0.25 1"/></default>
   </default>
@@ -29,191 +30,363 @@
     <geom name="r1_back" class="rackframe" pos="1.79 -0.6 1.03" size="0.01 0.28 0.935"/>
     <geom name="r1_top" class="rackframe" pos="1.4 -0.6 1.975" size="0.4 0.3 0.01"/>
     <geom name="r1_bot" class="rackframe" pos="1.4 -0.6 0.09" size="0.4 0.3 0.01"/>
-    <geom class="face" pos="0.995 -0.6 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 -0.6 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 -0.6 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 -0.6 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u1_face" class="face" pos="0.995 -0.6 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u1_led" class="led" pos="0.9885 -0.41 0.1222" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u2_face" class="face" pos="0.995 -0.6 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u2_led" class="led" pos="0.9885 -0.41 0.1667" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u3_face" class="face" pos="0.995 -0.6 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u3_led" class="led" pos="0.9885 -0.41 0.2111" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u4_face" class="face" pos="0.995 -0.6 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u4_led" class="led" pos="0.9885 -0.41 0.2556" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u5_face" class="face" pos="0.995 -0.6 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u5_led" class="led" pos="0.9885 -0.41 0.3000" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u6_face" class="face" pos="0.995 -0.6 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u6_led" class="led" pos="0.9885 -0.41 0.3445" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u7_face" class="face" pos="0.995 -0.6 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u7_led" class="led" pos="0.9885 -0.41 0.3889" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u8_face" class="face" pos="0.995 -0.6 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u8_led" class="led" pos="0.9885 -0.41 0.4334" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u9_face" class="face" pos="0.995 -0.6 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u9_led" class="led" pos="0.9885 -0.41 0.4778" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u10_face" class="face" pos="0.995 -0.6 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u10_led" class="led" pos="0.9885 -0.41 0.5223" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u11_face" class="face" pos="0.995 -0.6 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u11_led" class="led" pos="0.9885 -0.41 0.5667" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u12_face" class="face" pos="0.995 -0.6 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u12_led" class="led" pos="0.9885 -0.41 0.6112" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u13_face" class="face" pos="0.995 -0.6 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u13_led" class="led" pos="0.9885 -0.41 0.6556" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u14_face" class="face" pos="0.995 -0.6 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u14_led" class="led" pos="0.9885 -0.41 0.7001" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u15_face" class="face" pos="0.995 -0.6 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u15_led" class="led" pos="0.9885 -0.41 0.7445" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u16_face" class="face" pos="0.995 -0.6 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u16_led" class="led" pos="0.9885 -0.41 0.7890" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u17_face" class="face" pos="0.995 -0.6 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u17_led" class="led" pos="0.9885 -0.41 0.8334" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u18_face" class="face" pos="0.995 -0.6 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u18_led" class="led" pos="0.9885 -0.41 0.8779" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u19_face" class="face" pos="0.995 -0.6 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u19_led" class="led" pos="0.9885 -0.41 0.9223" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u20_face" class="face" pos="0.995 -0.6 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u20_led" class="led" pos="0.9885 -0.41 0.9668" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u21_face" class="face" pos="0.995 -0.6 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u21_led" class="led" pos="0.9885 -0.41 1.0112" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u22_face" class="face" pos="0.995 -0.6 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u22_led" class="led" pos="0.9885 -0.41 1.0557" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u23_face" class="face" pos="0.995 -0.6 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u23_led" class="led" pos="0.9885 -0.41 1.1001" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u24_face" class="face" pos="0.995 -0.6 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u24_led" class="led" pos="0.9885 -0.41 1.1446" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u25_face" class="face" pos="0.995 -0.6 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u25_led" class="led" pos="0.9885 -0.41 1.1890" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u26_face" class="face" pos="0.995 -0.6 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u26_led" class="led" pos="0.9885 -0.41 1.2335" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u27_face" class="face" pos="0.995 -0.6 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u27_led" class="led" pos="0.9885 -0.41 1.2779" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u28_face" class="face" pos="0.995 -0.6 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u28_led" class="led" pos="0.9885 -0.41 1.3224" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u29_face" class="face" pos="0.995 -0.6 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u29_led" class="led" pos="0.9885 -0.41 1.3668" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u30_face" class="face" pos="0.995 -0.6 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u30_led" class="led" pos="0.9885 -0.41 1.4113" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u31_face" class="face" pos="0.995 -0.6 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u31_led" class="led" pos="0.9885 -0.41 1.4557" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u32_face" class="face" pos="0.995 -0.6 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u32_led" class="led" pos="0.9885 -0.41 1.5002" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u33_face" class="face" pos="0.995 -0.6 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u33_led" class="led" pos="0.9885 -0.41 1.5446" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u34_face" class="face" pos="0.995 -0.6 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u34_led" class="led" pos="0.9885 -0.41 1.5891" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u35_face" class="face" pos="0.995 -0.6 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u35_led" class="led" pos="0.9885 -0.41 1.6335" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u36_face" class="face" pos="0.995 -0.6 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u36_led" class="led" pos="0.9885 -0.41 1.6780" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u37_face" class="face" pos="0.995 -0.6 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u37_led" class="led" pos="0.9885 -0.41 1.7224" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u38_face" class="face" pos="0.995 -0.6 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u38_led" class="led" pos="0.9885 -0.41 1.7669" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u39_face" class="face" pos="0.995 -0.6 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u39_led" class="led" pos="0.9885 -0.41 1.8113" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u40_face" class="face" pos="0.995 -0.6 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r1_u40_led" class="led" pos="0.9885 -0.41 1.8558" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u41_face" class="face" pos="0.995 -0.6 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r1_u41_led" class="led" pos="0.9885 -0.41 1.9002" size="0.0025 0.007 0.007"/>
+    <geom name="r1_u42_face" class="face" pos="0.995 -0.6 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r1_u42_led" class="led" pos="0.9885 -0.41 1.9447" size="0.0025 0.007 0.007"/>
+    <geom name="r1_fill" type="box" pos="1.39 -0.6 1.0360" size="0.39 0.28 0.9310" rgba="0.08 0.08 0.09 1"/>
     <!-- rack 2 -->
     <geom name="r2_sideL" class="rackframe" pos="1.4 0.29 1.03" size="0.4 0.01 0.935"/>
     <geom name="r2_sideR" class="rackframe" pos="1.4 -0.29 1.03" size="0.4 0.01 0.935"/>
     <geom name="r2_back" class="rackframe" pos="1.79 0.0 1.03" size="0.01 0.28 0.935"/>
     <geom name="r2_top" class="rackframe" pos="1.4 0.0 1.975" size="0.4 0.3 0.01"/>
     <geom name="r2_bot" class="rackframe" pos="1.4 0.0 0.09" size="0.4 0.3 0.01"/>
-    <geom class="face" pos="0.995 0.0 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.0 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.0 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.0 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u1_face" class="face" pos="0.995 0.0 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u1_led" class="led" pos="0.9885 0.19 0.1222" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u2_face" class="face" pos="0.995 0.0 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u2_led" class="led" pos="0.9885 0.19 0.1667" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u3_face" class="face" pos="0.995 0.0 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u3_led" class="led" pos="0.9885 0.19 0.2111" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u4_face" class="face" pos="0.995 0.0 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u4_led" class="led" pos="0.9885 0.19 0.2556" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u5_face" class="face" pos="0.995 0.0 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u5_led" class="led" pos="0.9885 0.19 0.3000" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u6_face" class="face" pos="0.995 0.0 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u6_led" class="led" pos="0.9885 0.19 0.3445" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u7_face" class="face" pos="0.995 0.0 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u7_led" class="led" pos="0.9885 0.19 0.3889" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u8_face" class="face" pos="0.995 0.0 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u8_led" class="led" pos="0.9885 0.19 0.4334" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u9_face" class="face" pos="0.995 0.0 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u9_led" class="led" pos="0.9885 0.19 0.4778" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u10_face" class="face" pos="0.995 0.0 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u10_led" class="led" pos="0.9885 0.19 0.5223" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u11_face" class="face" pos="0.995 0.0 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u11_led" class="led" pos="0.9885 0.19 0.5667" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u12_face" class="face" pos="0.995 0.0 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u12_led" class="led" pos="0.9885 0.19 0.6112" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u13_face" class="face" pos="0.995 0.0 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u13_led" class="led" pos="0.9885 0.19 0.6556" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u14_face" class="face" pos="0.995 0.0 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u14_led" class="led" pos="0.9885 0.19 0.7001" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u15_face" class="face" pos="0.995 0.0 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u15_led" class="led" pos="0.9885 0.19 0.7445" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u16_face" class="face" pos="0.995 0.0 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u16_led" class="led" pos="0.9885 0.19 0.7890" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u17_face" class="face" pos="0.995 0.0 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u17_led" class="led" pos="0.9885 0.19 0.8334" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u19_face" class="face" pos="0.995 0.0 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u19_led" class="led" pos="0.9885 0.19 0.9223" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u20_face" class="face" pos="0.995 0.0 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u20_led" class="led" pos="0.9885 0.19 0.9668" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u21_face" class="face" pos="0.995 0.0 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u21_led" class="led" pos="0.9885 0.19 1.0112" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u22_face" class="face" pos="0.995 0.0 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u22_led" class="led" pos="0.9885 0.19 1.0557" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u23_face" class="face" pos="0.995 0.0 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u23_led" class="led" pos="0.9885 0.19 1.1001" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u24_face" class="face" pos="0.995 0.0 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u24_led" class="led" pos="0.9885 0.19 1.1446" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u25_face" class="face" pos="0.995 0.0 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u25_led" class="led" pos="0.9885 0.19 1.1890" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u26_face" class="face" pos="0.995 0.0 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u26_led" class="led" pos="0.9885 0.19 1.2335" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u27_face" class="face" pos="0.995 0.0 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u27_led" class="led" pos="0.9885 0.19 1.2779" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u28_face" class="face" pos="0.995 0.0 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u28_led" class="led" pos="0.9885 0.19 1.3224" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u29_face" class="face" pos="0.995 0.0 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u29_led" class="led" pos="0.9885 0.19 1.3668" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u30_face" class="face" pos="0.995 0.0 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u30_led" class="led" pos="0.9885 0.19 1.4113" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u31_face" class="face" pos="0.995 0.0 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u31_led" class="led" pos="0.9885 0.19 1.4557" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u32_face" class="face" pos="0.995 0.0 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u32_led" class="led" pos="0.9885 0.19 1.5002" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u33_face" class="face" pos="0.995 0.0 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u33_led" class="led" pos="0.9885 0.19 1.5446" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u34_face" class="face" pos="0.995 0.0 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u34_led" class="led" pos="0.9885 0.19 1.5891" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u35_face" class="face" pos="0.995 0.0 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u35_led" class="led" pos="0.9885 0.19 1.6335" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u36_face" class="face" pos="0.995 0.0 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u36_led" class="led" pos="0.9885 0.19 1.6780" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u37_face" class="face" pos="0.995 0.0 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u37_led" class="led" pos="0.9885 0.19 1.7224" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u38_face" class="face" pos="0.995 0.0 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u38_led" class="led" pos="0.9885 0.19 1.7669" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u39_face" class="face" pos="0.995 0.0 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u39_led" class="led" pos="0.9885 0.19 1.8113" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u40_face" class="face" pos="0.995 0.0 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r2_u40_led" class="led" pos="0.9885 0.19 1.8558" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u41_face" class="face" pos="0.995 0.0 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r2_u41_led" class="led" pos="0.9885 0.19 1.9002" size="0.0025 0.007 0.007"/>
+    <geom name="r2_u42_face" class="face" pos="0.995 0.0 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r2_u42_led" class="led" pos="0.9885 0.19 1.9447" size="0.0025 0.007 0.007"/>
+    <geom name="r2_fill_lo" type="box" pos="1.39 0.0 0.4803" size="0.39 0.28 0.3753" rgba="0.08 0.08 0.09 1"/>
+    <geom name="r2_fill_hi" type="box" pos="1.39 0.0 1.4335" size="0.39 0.28 0.5334" rgba="0.08 0.08 0.09 1"/>
     <!-- rack 3 -->
     <geom name="r3_sideL" class="rackframe" pos="1.4 0.8899999999999999 1.03" size="0.4 0.01 0.935"/>
     <geom name="r3_sideR" class="rackframe" pos="1.4 0.31 1.03" size="0.4 0.01 0.935"/>
     <geom name="r3_back" class="rackframe" pos="1.79 0.6 1.03" size="0.01 0.28 0.935"/>
     <geom name="r3_top" class="rackframe" pos="1.4 0.6 1.975" size="0.4 0.3 0.01"/>
     <geom name="r3_bot" class="rackframe" pos="1.4 0.6 0.09" size="0.4 0.3 0.01"/>
-    <geom class="face" pos="0.995 0.6 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 0.6 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 0.6 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 0.6 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u1_face" class="face" pos="0.995 0.6 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u1_led" class="led" pos="0.9885 0.79 0.1222" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u2_face" class="face" pos="0.995 0.6 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u2_led" class="led" pos="0.9885 0.79 0.1667" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u3_face" class="face" pos="0.995 0.6 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u3_led" class="led" pos="0.9885 0.79 0.2111" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u4_face" class="face" pos="0.995 0.6 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u4_led" class="led" pos="0.9885 0.79 0.2556" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u5_face" class="face" pos="0.995 0.6 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u5_led" class="led" pos="0.9885 0.79 0.3000" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u6_face" class="face" pos="0.995 0.6 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u6_led" class="led" pos="0.9885 0.79 0.3445" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u7_face" class="face" pos="0.995 0.6 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u7_led" class="led" pos="0.9885 0.79 0.3889" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u8_face" class="face" pos="0.995 0.6 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u8_led" class="led" pos="0.9885 0.79 0.4334" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u9_face" class="face" pos="0.995 0.6 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u9_led" class="led" pos="0.9885 0.79 0.4778" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u10_face" class="face" pos="0.995 0.6 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u10_led" class="led" pos="0.9885 0.79 0.5223" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u11_face" class="face" pos="0.995 0.6 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u11_led" class="led" pos="0.9885 0.79 0.5667" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u12_face" class="face" pos="0.995 0.6 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u12_led" class="led" pos="0.9885 0.79 0.6112" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u13_face" class="face" pos="0.995 0.6 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u13_led" class="led" pos="0.9885 0.79 0.6556" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u14_face" class="face" pos="0.995 0.6 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u14_led" class="led" pos="0.9885 0.79 0.7001" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u15_face" class="face" pos="0.995 0.6 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u15_led" class="led" pos="0.9885 0.79 0.7445" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u16_face" class="face" pos="0.995 0.6 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u16_led" class="led" pos="0.9885 0.79 0.7890" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u17_face" class="face" pos="0.995 0.6 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u17_led" class="led" pos="0.9885 0.79 0.8334" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u18_face" class="face" pos="0.995 0.6 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u18_led" class="led" pos="0.9885 0.79 0.8779" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u19_face" class="face" pos="0.995 0.6 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u19_led" class="led" pos="0.9885 0.79 0.9223" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u20_face" class="face" pos="0.995 0.6 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u20_led" class="led" pos="0.9885 0.79 0.9668" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u21_face" class="face" pos="0.995 0.6 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u21_led" class="led" pos="0.9885 0.79 1.0112" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u22_face" class="face" pos="0.995 0.6 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u22_led" class="led" pos="0.9885 0.79 1.0557" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u23_face" class="face" pos="0.995 0.6 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u23_led" class="led" pos="0.9885 0.79 1.1001" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u24_face" class="face" pos="0.995 0.6 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u24_led" class="led" pos="0.9885 0.79 1.1446" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u25_face" class="face" pos="0.995 0.6 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u25_led" class="led" pos="0.9885 0.79 1.1890" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u26_face" class="face" pos="0.995 0.6 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u26_led" class="led" pos="0.9885 0.79 1.2335" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u27_face" class="face" pos="0.995 0.6 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u27_led" class="led" pos="0.9885 0.79 1.2779" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u28_face" class="face" pos="0.995 0.6 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u28_led" class="led" pos="0.9885 0.79 1.3224" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u29_face" class="face" pos="0.995 0.6 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u29_led" class="led" pos="0.9885 0.79 1.3668" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u30_face" class="face" pos="0.995 0.6 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u30_led" class="led" pos="0.9885 0.79 1.4113" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u31_face" class="face" pos="0.995 0.6 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u31_led" class="led" pos="0.9885 0.79 1.4557" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u32_face" class="face" pos="0.995 0.6 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u32_led" class="led" pos="0.9885 0.79 1.5002" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u33_face" class="face" pos="0.995 0.6 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u33_led" class="led" pos="0.9885 0.79 1.5446" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u34_face" class="face" pos="0.995 0.6 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u34_led" class="led" pos="0.9885 0.79 1.5891" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u35_face" class="face" pos="0.995 0.6 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u35_led" class="led" pos="0.9885 0.79 1.6335" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u36_face" class="face" pos="0.995 0.6 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u36_led" class="led" pos="0.9885 0.79 1.6780" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u37_face" class="face" pos="0.995 0.6 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u37_led" class="led" pos="0.9885 0.79 1.7224" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u38_face" class="face" pos="0.995 0.6 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u38_led" class="led" pos="0.9885 0.79 1.7669" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u39_face" class="face" pos="0.995 0.6 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u39_led" class="led" pos="0.9885 0.79 1.8113" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u40_face" class="face" pos="0.995 0.6 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r3_u40_led" class="led" pos="0.9885 0.79 1.8558" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u41_face" class="face" pos="0.995 0.6 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r3_u41_led" class="led" pos="0.9885 0.79 1.9002" size="0.0025 0.007 0.007"/>
+    <geom name="r3_u42_face" class="face" pos="0.995 0.6 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r3_u42_led" class="led" pos="0.9885 0.79 1.9447" size="0.0025 0.007 0.007"/>
+    <geom name="r3_fill" type="box" pos="1.39 0.6 1.0360" size="0.39 0.28 0.9310" rgba="0.08 0.08 0.09 1"/>
     <!-- rack 4 -->
     <geom name="r4_sideL" class="rackframe" pos="1.4 1.49 1.03" size="0.4 0.01 0.935"/>
     <geom name="r4_sideR" class="rackframe" pos="1.4 0.9099999999999999 1.03" size="0.4 0.01 0.935"/>
     <geom name="r4_back" class="rackframe" pos="1.79 1.2 1.03" size="0.01 0.28 0.935"/>
     <geom name="r4_top" class="rackframe" pos="1.4 1.2 1.975" size="0.4 0.3 0.01"/>
     <geom name="r4_bot" class="rackframe" pos="1.4 1.2 0.09" size="0.4 0.3 0.01"/>
-    <geom class="face" pos="0.995 1.2 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
-    <geom class="face" pos="0.995 1.2 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
-    <geom class="face" pos="0.995 1.2 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
-    <geom class="face" pos="0.995 1.2 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u1_face" class="face" pos="0.995 1.2 0.1222" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u1_led" class="led" pos="0.9885 1.39 0.1222" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u2_face" class="face" pos="0.995 1.2 0.1667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u2_led" class="led" pos="0.9885 1.39 0.1667" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u3_face" class="face" pos="0.995 1.2 0.2111" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u3_led" class="led" pos="0.9885 1.39 0.2111" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u4_face" class="face" pos="0.995 1.2 0.2556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u4_led" class="led" pos="0.9885 1.39 0.2556" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u5_face" class="face" pos="0.995 1.2 0.3000" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u5_led" class="led" pos="0.9885 1.39 0.3000" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u6_face" class="face" pos="0.995 1.2 0.3445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u6_led" class="led" pos="0.9885 1.39 0.3445" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u7_face" class="face" pos="0.995 1.2 0.3889" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u7_led" class="led" pos="0.9885 1.39 0.3889" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u8_face" class="face" pos="0.995 1.2 0.4334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u8_led" class="led" pos="0.9885 1.39 0.4334" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u9_face" class="face" pos="0.995 1.2 0.4778" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u9_led" class="led" pos="0.9885 1.39 0.4778" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u10_face" class="face" pos="0.995 1.2 0.5223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u10_led" class="led" pos="0.9885 1.39 0.5223" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u11_face" class="face" pos="0.995 1.2 0.5667" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u11_led" class="led" pos="0.9885 1.39 0.5667" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u12_face" class="face" pos="0.995 1.2 0.6112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u12_led" class="led" pos="0.9885 1.39 0.6112" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u13_face" class="face" pos="0.995 1.2 0.6556" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u13_led" class="led" pos="0.9885 1.39 0.6556" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u14_face" class="face" pos="0.995 1.2 0.7001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u14_led" class="led" pos="0.9885 1.39 0.7001" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u15_face" class="face" pos="0.995 1.2 0.7445" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u15_led" class="led" pos="0.9885 1.39 0.7445" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u16_face" class="face" pos="0.995 1.2 0.7890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u16_led" class="led" pos="0.9885 1.39 0.7890" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u17_face" class="face" pos="0.995 1.2 0.8334" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u17_led" class="led" pos="0.9885 1.39 0.8334" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u18_face" class="face" pos="0.995 1.2 0.8779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u18_led" class="led" pos="0.9885 1.39 0.8779" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u19_face" class="face" pos="0.995 1.2 0.9223" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u19_led" class="led" pos="0.9885 1.39 0.9223" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u20_face" class="face" pos="0.995 1.2 0.9668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u20_led" class="led" pos="0.9885 1.39 0.9668" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u21_face" class="face" pos="0.995 1.2 1.0112" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u21_led" class="led" pos="0.9885 1.39 1.0112" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u22_face" class="face" pos="0.995 1.2 1.0557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u22_led" class="led" pos="0.9885 1.39 1.0557" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u23_face" class="face" pos="0.995 1.2 1.1001" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u23_led" class="led" pos="0.9885 1.39 1.1001" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u24_face" class="face" pos="0.995 1.2 1.1446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u24_led" class="led" pos="0.9885 1.39 1.1446" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u25_face" class="face" pos="0.995 1.2 1.1890" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u25_led" class="led" pos="0.9885 1.39 1.1890" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u26_face" class="face" pos="0.995 1.2 1.2335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u26_led" class="led" pos="0.9885 1.39 1.2335" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u27_face" class="face" pos="0.995 1.2 1.2779" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u27_led" class="led" pos="0.9885 1.39 1.2779" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u28_face" class="face" pos="0.995 1.2 1.3224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u28_led" class="led" pos="0.9885 1.39 1.3224" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u29_face" class="face" pos="0.995 1.2 1.3668" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u29_led" class="led" pos="0.9885 1.39 1.3668" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u30_face" class="face" pos="0.995 1.2 1.4113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u30_led" class="led" pos="0.9885 1.39 1.4113" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u31_face" class="face" pos="0.995 1.2 1.4557" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u31_led" class="led" pos="0.9885 1.39 1.4557" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u32_face" class="face" pos="0.995 1.2 1.5002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u32_led" class="led" pos="0.9885 1.39 1.5002" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u33_face" class="face" pos="0.995 1.2 1.5446" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u33_led" class="led" pos="0.9885 1.39 1.5446" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u34_face" class="face" pos="0.995 1.2 1.5891" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u34_led" class="led" pos="0.9885 1.39 1.5891" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u35_face" class="face" pos="0.995 1.2 1.6335" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u35_led" class="led" pos="0.9885 1.39 1.6335" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u36_face" class="face" pos="0.995 1.2 1.6780" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u36_led" class="led" pos="0.9885 1.39 1.6780" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u37_face" class="face" pos="0.995 1.2 1.7224" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u37_led" class="led" pos="0.9885 1.39 1.7224" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u38_face" class="face" pos="0.995 1.2 1.7669" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u38_led" class="led" pos="0.9885 1.39 1.7669" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u39_face" class="face" pos="0.995 1.2 1.8113" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u39_led" class="led" pos="0.9885 1.39 1.8113" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u40_face" class="face" pos="0.995 1.2 1.8558" size="0.005 0.23 0.0185" rgba="0.26 0.26 0.29000000000000004 1"/>
+    <geom name="r4_u40_led" class="led" pos="0.9885 1.39 1.8558" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u41_face" class="face" pos="0.995 1.2 1.9002" size="0.005 0.23 0.0185" rgba="0.3 0.3 0.32999999999999996 1"/>
+    <geom name="r4_u41_led" class="led" pos="0.9885 1.39 1.9002" size="0.0025 0.007 0.007"/>
+    <geom name="r4_u42_face" class="face" pos="0.995 1.2 1.9447" size="0.005 0.23 0.0185" rgba="0.22 0.22 0.25 1"/>
+    <geom name="r4_u42_led" class="led" pos="0.9885 1.39 1.9447" size="0.0025 0.007 0.007"/>
+    <geom name="r4_fill" type="box" pos="1.39 1.2 1.0360" size="0.39 0.28 0.9310" rgba="0.08 0.08 0.09 1"/>
 
     <!-- Detent pin: spring-loaded plunger fixed to the rack, rides on the sled top.
          The sled's bump (45-degree ridge) must be forced past it: a snap latch
@@ -231,7 +404,7 @@
       <geom name="sled_bump" type="box" size="0.0085 0.06 0.0085" pos="-0.175 0 0.018" euler="0 45 0" contype="8" conaffinity="4" rgba="0.9 0.7 0.1 1"/>
       <geom name="sled_handle" type="box" size="0.02 0.02 0.012" pos="-0.27 0 0" mass="0.1" contype="2" conaffinity="1" friction="1.5 0.01 0.001" rgba="0.9 0.35 0.1 1"/>
       <site name="handle_site" pos="-0.27 0 0" size="0.003"/>
-      <site name="sled_led" pos="-0.2505 0.17 0" size="0.007" rgba="0 1 0 1"/>
+      <geom name="r2_u18_led" class="led" pos="-0.2515 0.19 0" size="0.0025 0.007 0.007"/>
     </body>
 
     <!-- Wheeled mobile manipulator: planar base (x,y), telescoping mast (z),
@@ -239,11 +412,12 @@
          motion is via force-limited actuators (see control/impedance_arm.py). -->
     <body name="base" pos="0.15 0.6 0.06" gravcomp="1">
       <joint name="base_x" type="slide" axis="1 0 0" range="-0.5 0.55" damping="20"/>
-      <joint name="base_y" type="slide" axis="0 1 0" range="-1.0 1.6" damping="20"/>
+      <joint name="base_y" type="slide" axis="0 1 0" range="-1.4 1.0" damping="20"/>
       <geom class="robot" name="chassis" type="box" size="0.25 0.2 0.06" mass="20"/>
       <geom class="robot" name="mast_col" type="box" size="0.03 0.05 1.1" pos="0.2 0 1.1" mass="2"/>
       <body name="carriage" pos="0.2 0 0" gravcomp="1">
         <joint name="mast_z" type="slide" axis="0 0 1" range="0 2.2" damping="30"/>
+        <camera name="mast_cam" pos="0.05 0 0.12" xyaxes="0 -1 0 0 0 1" fovy="60"/>
         <geom class="robot" type="box" size="0.05 0.12 0.04" mass="3"/>
         <body name="arm" pos="0 0 0" gravcomp="1">
           <joint name="arm_x" type="slide" axis="1 0 0" range="0 0.6" damping="5"/>
